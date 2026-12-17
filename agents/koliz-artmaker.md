@@ -1,5 +1,5 @@
 ---
-name: koliz
+name: koliz-artmaker
 description: "Main-session agent for UI/UX work on mobile and web. Does the work itself and delegates search, mechanical renames and tests to the specialist agents."
 color: green
 ---

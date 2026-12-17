@@ -8,7 +8,7 @@ Add your own skills and MCP servers on top.
 | Path | Contents |
 |---|---|
 | `CLAUDE.md` | CodeGraph usage rules (apply only in repos with a `.codegraph/` folder). |
-| `agents/` | `koliz` (main agent), `codebase-scout`, `boilerplate-renamer`, `test-writer`. |
+| `agents/` | `koliz-artmaker` (main agent), `codebase-scout`, `boilerplate-renamer`, `test-writer`. |
 | `skills/` | `architect`, `blast-radius`, `correct`, `interrogate`, `tdd`, `technical-writing`, `webapp-testing`, and four `principle-*` skills. |
 | `settings.json` | Plugins: `superpowers`, `frontend-design`, `playwright`, `context7`. No model, theme or permission-mode overrides. |
 
@@ -59,11 +59,16 @@ scripts by hand from `~/.claude/hooks/team/` into a `hooks/` folder here.
 
 ## Install
 
-Copy into your Claude Code config directory (back up first if `~/.claude` already has content):
+Copy into your Claude Code config directory. `-n` keeps any file you already have, so this is safe
+next to an existing `koliz` setup:
 
 ```sh
-cp -r agents skills CLAUDE.md ~/.claude/
-# merge settings.json by hand if you already have one
+mkdir -p ~/.claude/agents ~/.claude/skills
+cp -rn agents/. ~/.claude/agents/
+cp -rn skills/. ~/.claude/skills/
+# merge CLAUDE.md and settings.json by hand if you already have them
 ```
+
+Then run `claude --agent koliz-artmaker` from any project.
 
 Then add your own skills under `skills/` and your MCP servers with `claude mcp add`.
