@@ -29,14 +29,14 @@ Licenses are in `third-party/`. `appllama-usage` expects the Appllama MCP server
 
 ## MCP servers
 
-`mcp/frontend-inspo.json` is the config for **frontend-inspo** ([notsointresting/frontend-inspo-mcp](https://github.com/notsointresting/frontend-inspo-mcp), MIT),
+`.mcp.json` registers **frontend-inspo** ([notsointresting/frontend-inspo-mcp](https://github.com/notsointresting/frontend-inspo-mcp), MIT),
 which searches and pulls real UI component code, design tokens and mockups from 89 open sources
 (shadcn/ui, Magic UI, Aceternity, Tamagui, Ionic and more). It runs locally through `npx` and needs Node 22+.
-The version is pinned to `0.3.0`. It is stored as a template, not an active `.mcp.json`, so nothing
-is enabled until you choose to. Enable it with either:
-
-- `cp mcp/frontend-inspo.json .mcp.json` (per project), or
-- `claude mcp add -s user frontend-inspo -- npx -y frontend-inspo-mcp@0.3.0` (all projects).
+The version is pinned to `0.3.0`. It loads automatically in this repo, and `settings.json` lists it under
+`enabledMcpjsonServers`, so there is no approval prompt. If you copy `settings.json` to `~/.claude/`,
+keep that key so the server is pre-approved in every project that has the same `.mcp.json`.
+`mcp/frontend-inspo.json` is a copy of the same config for use elsewhere:
+`claude mcp add -s user frontend-inspo -- npx -y frontend-inspo-mcp@0.3.0`.
 
 The Appllama MCP is not registered here; add it as described above.
 

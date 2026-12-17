@@ -8,6 +8,9 @@
       "mcp__codegraph__*"
     ]
   },
+  "enabledMcpjsonServers": [
+    "frontend-inspo"
+  ],
   "worktree": {
     "baseRef": "head"
   },
