@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "frontend-inspo": {
+      "command": "npx",
+      "args": ["-y", "frontend-inspo-mcp@0.3.0"]
+    }
+  }
+}
