@@ -1,0 +1,7 @@
+{
+  "env": {
+    "HOOK_ASK_CRITICAL": "true",
+    "HOOK_ASK_HIGH": "true",
+    "ENABLE_STOP_REVIEW": "0"
+  }
+}

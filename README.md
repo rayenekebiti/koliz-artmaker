@@ -71,4 +71,9 @@ cp -rn skills/. ~/.claude/skills/
 
 Then run `claude --agent koliz-artmaker` from any project.
 
+If your own setup has the `guard-pack` and `security-guidance` plugins, add
+`--settings <this repo>/artmaker-session.json` to loosen them for that session only. `guard-pack` then
+asks you where it supports asking instead of blocking, and `security-guidance` skips its review after
+each turn but keeps its edit warnings and commit reviews.
+
 Then add your own skills under `skills/` and your MCP servers with `claude mcp add`.
