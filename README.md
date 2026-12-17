@@ -9,8 +9,8 @@ Add your own skills and MCP servers on top.
 |---|---|
 | `CLAUDE.md` | CodeGraph usage rules (apply only in repos with a `.codegraph/` folder). |
 | `agents/` | `koliz-artmaker` (main agent), `codebase-scout`, `boilerplate-renamer`, `test-writer`. |
-| `skills/` | `architect`, `blast-radius`, `correct`, `interrogate`, `tdd`, `technical-writing`, `webapp-testing`, and four `principle-*` skills. |
-| `settings.json` | Plugins: `superpowers`, `frontend-design`, `playwright`, `context7`. No model, theme or permission-mode overrides. |
+| `skills/` | `appllama-app-design-skill`, `appllama-usage`, `principle-experience-first`, `principle-test-behavior-not-implementation`, `technical-writing`, `typescript-best-practices`, `webapp-testing`. |
+| `settings.json` | Plugins: `frontend-design`, `playwright`, `context7`. No model, theme or permission-mode overrides. |
 
 ## Added third-party skills
 
@@ -20,7 +20,7 @@ Add your own skills and MCP servers on top.
 | `principle-experience-first`, `typescript-best-practices` | [backnotprop/pstack](https://github.com/backnotprop/pstack) (Lauren Tan's pstack) | MIT |
 
 All skills in this repo can be invoked automatically by the model; the `disable-model-invocation`
-flag was removed from the ones that had it (`architect`, `correct`, `interrogate`, `tdd`,
+flag was removed from the ones that had it (
 `principle-experience-first`, `typescript-best-practices`).
 
 Licenses are in `third-party/`. `appllama-usage` expects the Appllama MCP server to be connected
