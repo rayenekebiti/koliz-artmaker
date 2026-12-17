@@ -20,8 +20,7 @@ Add your own skills and MCP servers on top.
 | `principle-experience-first`, `typescript-best-practices` | [backnotprop/pstack](https://github.com/backnotprop/pstack) (Lauren Tan's pstack) | MIT |
 
 All skills in this repo can be invoked automatically by the model; the `disable-model-invocation`
-flag was removed from the ones that had it (
-`principle-experience-first`, `typescript-best-practices`).
+flag was removed from the ones that had it (`principle-experience-first`, `typescript-best-practices`).
 
 Licenses are in `third-party/`. `appllama-usage` expects the Appllama MCP server to be connected
 (`https://mcp.appllama.io/mcp`); add it yourself with `claude mcp add --transport http appllama https://mcp.appllama.io/mcp`.
