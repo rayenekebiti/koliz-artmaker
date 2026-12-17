@@ -12,6 +12,17 @@ Add your own skills and MCP servers on top.
 | `skills/` | `architect`, `blast-radius`, `correct`, `interrogate`, `tdd`, `technical-writing`, `webapp-testing`, and four `principle-*` skills. |
 | `settings.json` | Plugins: `superpowers`, `frontend-design`, `playwright`, `context7`. No model, theme or permission-mode overrides. |
 
+## Added third-party skills
+
+| Skill | Source | License |
+|---|---|---|
+| `appllama-usage`, `appllama-app-design-skill` | [Appllama/appllama-skills](https://github.com/Appllama/appllama-skills) | MIT |
+| `principle-experience-first` | [backnotprop/pstack](https://github.com/backnotprop/pstack) (Lauren Tan's pstack) | MIT |
+
+Licenses are in `third-party/`. `appllama-usage` expects the Appllama MCP server to be connected
+(`https://mcp.appllama.io/mcp`); add it yourself with `claude mcp add --transport http appllama https://mcp.appllama.io/mcp`.
+`appllama-app-design-skill` targets Expo / React Native and works without the MCP, but is stronger with it.
+
 ## Removed from the original
 
 - Agents: `security-reviewer`, `security-auditor` (the second was specific to another project).
