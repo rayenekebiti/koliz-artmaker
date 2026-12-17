@@ -32,11 +32,15 @@ Licenses are in `third-party/`. `appllama-usage` expects the Appllama MCP server
 `.mcp.json` registers **frontend-inspo** ([notsointresting/frontend-inspo-mcp](https://github.com/notsointresting/frontend-inspo-mcp), MIT),
 which searches and pulls real UI component code, design tokens and mockups from 89 open sources
 (shadcn/ui, Magic UI, Aceternity, Tamagui, Ionic and more). It runs locally through `npx` and needs Node 22+.
-The version is pinned to `0.3.0`. It loads automatically in this repo, and `settings.json` lists it under
-`enabledMcpjsonServers`, so there is no approval prompt. If you copy `settings.json` to `~/.claude/`,
-keep that key so the server is pre-approved in every project that has the same `.mcp.json`.
-`mcp/frontend-inspo.json` is a copy of the same config for use elsewhere:
+The version is pinned to `0.3.0`. In this repo Claude Code asks you once to approve the project server.
+
+To have it always on with no prompt, register the pinned command at user scope. That trusts the exact
+command, not just a name:
 `claude mcp add -s user frontend-inspo -- npx -y frontend-inspo-mcp@0.3.0`.
+
+Do not add `enabledMcpjsonServers` to a user-level `settings.json`. It approves by name only, so any
+repo with a `.mcp.json` that reuses the name `frontend-inspo` could run a different command unprompted.
+`mcp/frontend-inspo.json` is a copy of the same config for use elsewhere.
 
 The Appllama MCP is not registered here; add it as described above.
 
