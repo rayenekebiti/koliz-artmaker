@@ -17,7 +17,11 @@ Add your own skills and MCP servers on top.
 | Skill | Source | License |
 |---|---|---|
 | `appllama-usage`, `appllama-app-design-skill` | [Appllama/appllama-skills](https://github.com/Appllama/appllama-skills) | MIT |
-| `principle-experience-first` | [backnotprop/pstack](https://github.com/backnotprop/pstack) (Lauren Tan's pstack) | MIT |
+| `principle-experience-first`, `typescript-best-practices` | [backnotprop/pstack](https://github.com/backnotprop/pstack) (Lauren Tan's pstack) | MIT |
+
+All skills in this repo can be invoked automatically by the model; the `disable-model-invocation`
+flag was removed from the ones that had it (`architect`, `correct`, `interrogate`, `tdd`,
+`principle-experience-first`, `typescript-best-practices`).
 
 Licenses are in `third-party/`. `appllama-usage` expects the Appllama MCP server to be connected
 (`https://mcp.appllama.io/mcp`); add it yourself with `claude mcp add --transport http appllama https://mcp.appllama.io/mcp`.
