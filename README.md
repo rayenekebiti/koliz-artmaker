@@ -1,0 +1,37 @@
+# koliz-artmaker
+
+A trimmed copy of the koliz Claude Code setup, meant as a base for UI/UX work on mobile and web.
+Add your own skills and MCP servers on top.
+
+## What is included
+
+| Path | Contents |
+|---|---|
+| `CLAUDE.md` | CodeGraph usage rules (apply only in repos with a `.codegraph/` folder). |
+| `agents/` | `koliz` (main agent), `codebase-scout`, `boilerplate-renamer`, `test-writer`. |
+| `skills/` | `architect`, `blast-radius`, `correct`, `interrogate`, `tdd`, `technical-writing`, `webapp-testing`, and four `principle-*` skills. |
+| `settings.json` | Plugins: `superpowers`, `frontend-design`, `playwright`, `context7`. No model, theme or permission-mode overrides. |
+
+## Removed from the original
+
+- Agents: `security-reviewer`, `security-auditor` (the second was specific to another project).
+- Plugins: `claude-security`, `security-guidance`, all `trailofbits` plugins, `guard-pack` and the other `claude-code-hooks` plugins.
+- Hooks: `agent_panes`, `team_loop`, `evidence_gate`, `verification`, duplicate formatter and secret-guard scripts.
+- Synced skills, personal settings (model, theme, `bypassPermissions`).
+
+## Hooks
+
+No hooks are included. The original's test-integrity, live-secret and read-only guards could not be
+copied automatically (the source machine protects its hook directory). Add your own, or copy those
+scripts by hand from `~/.claude/hooks/team/` into a `hooks/` folder here.
+
+## Install
+
+Copy into your Claude Code config directory (back up first if `~/.claude` already has content):
+
+```sh
+cp -r agents skills CLAUDE.md ~/.claude/
+# merge settings.json by hand if you already have one
+```
+
+Then add your own skills under `skills/` and your MCP servers with `claude mcp add`.
