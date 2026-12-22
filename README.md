@@ -55,6 +55,20 @@ npm i -g agent-browser@0.45.1 inspo-mcp@0.2.0
 agent-browser install   # downloads Chrome; add --with-deps if it fails to launch
 ```
 
+On Ubuntu 23.10+ and other distros where AppArmor restricts user namespaces, the downloaded Chrome can fail
+with `No usable sandbox!`. Point agent-browser at a browser installed system-wide instead, in
+`~/.agent-browser/config.json` (Brave here; use the path of yours):
+
+```json
+{ "executablePath": "/usr/bin/brave-browser" }
+```
+
+`agent-browser doctor` can still report a failed launch test after this, so check with
+`agent-browser open https://example.com`. Avoid `--no-sandbox`, which turns off the browser's isolation.
+
+To use the server outside the `koliz-artmaker` agent as well, add it at user scope:
+`claude mcp add -s user agent-browser -- agent-browser mcp`.
+
 - **agent-browser** ([vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser)): drives a real browser.
 - **inspo** ([Nutlope/inspo](https://github.com/Nutlope/inspo)): design references from real production sites.
 
