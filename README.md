@@ -9,7 +9,7 @@ Add your own skills and MCP servers on top.
 |---|---|
 | `CLAUDE.md` | CodeGraph usage rules (apply only in repos with a `.codegraph/` folder). |
 | `agents/` | `koliz-artmaker` (main agent), `codebase-scout`, `boilerplate-renamer`, `test-writer`. |
-| `skills/` | `appllama-app-design-skill`, `appllama-usage`, `principle-experience-first`, `principle-test-behavior-not-implementation`, `technical-writing`, `typescript-best-practices`, `webapp-testing`. |
+| `skills/` | `appllama-app-design-skill`, `appllama-usage`, `cook`, `principle-experience-first`, `principle-test-behavior-not-implementation`, `technical-writing`, `typescript-best-practices`, `webapp-testing`. |
 | `settings.json` | Plugins: `frontend-design`, `playwright`, `context7`. No model, theme or permission-mode overrides. |
 
 ## Added third-party skills
@@ -18,6 +18,7 @@ Add your own skills and MCP servers on top.
 |---|---|---|
 | `appllama-usage`, `appllama-app-design-skill` | [Appllama/appllama-skills](https://github.com/Appllama/appllama-skills) | MIT |
 | `principle-experience-first`, `typescript-best-practices` | [backnotprop/pstack](https://github.com/backnotprop/pstack) (Lauren Tan's pstack) | MIT |
+| `cook` | [Leonxlnx/cook](https://github.com/Leonxlnx/cook) at `5e321f1` | MIT |
 
 All skills in this repo can be invoked automatically by the model; the `disable-model-invocation`
 flag was removed from the ones that had it (`principle-experience-first`, `typescript-best-practices`).
@@ -25,6 +26,9 @@ flag was removed from the ones that had it (`principle-experience-first`, `types
 Licenses are in `third-party/`. `appllama-usage` expects the Appllama MCP server to be connected
 (`https://mcp.appllama.io/mcp`); add it yourself with `claude mcp add --transport http appllama https://mcp.appllama.io/mcp`.
 `appllama-app-design-skill` targets Expo / React Native and works without the MCP, but is stronger with it.
+`cook` (`/cook`) builds visuals against reference images or videos in a long unattended loop, often 8 hours or
+more, with subagents. It can use much of your usage limit, so give it a time cap for small jobs. Its side-by-side
+script needs Node 18+ and `ffmpeg`.
 
 ## MCP servers
 
