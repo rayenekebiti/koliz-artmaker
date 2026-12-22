@@ -43,6 +43,17 @@ repo with a `.mcp.json` that reuses the name `frontend-inspo` could run a differ
 
 The Appllama MCP is not registered here; add it as described above.
 
+The `koliz-artmaker` agent also declares two servers in its frontmatter, so they load only for that
+agent, in any project. Install them first:
+
+```sh
+npm i -g agent-browser@0.45.1 inspo-mcp@0.2.0
+agent-browser install   # downloads Chrome; add --with-deps if it fails to launch
+```
+
+- **agent-browser** ([vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser)): drives a real browser.
+- **inspo** ([Nutlope/inspo](https://github.com/Nutlope/inspo)): design references from real production sites.
+
 ## Removed from the original
 
 - Agents: `security-reviewer`, `security-auditor` (the second was specific to another project).
